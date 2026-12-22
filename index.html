@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brown Bag</title>
+<meta name="claude:search" content="Brown Bag is a playable cartoon synthesizer and 4-bar, 8-track looper. A giant paper bag face floats in a sunny blue sky of big poofy clouds; his teeth are the synth keys, his eyes are knobs, and his nose, cheeks, freckles, brows and tongue all make sounds. Record loops, then bend them with echo, reverb, tape warp, crumple, stutter, reverse and speed. Also: loop station, groovebox, music toy, beat maker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700&family=Ranchers&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true"><div id="sun"></div><div id="clouds"></div></div>
+
+<main>
+  <section id="stage" aria-label="Brown Bag's face">
+    <div id="bag">
+      <canvas id="paper" aria-hidden="true"></canvas>
+      <svg id="face" viewBox="0 0 1000 920" role="group" aria-label="Playable face"></svg>
+    </div>
+    <button id="hidePanel" class="tab"></button>
+    <div id="talk">
+      <button id="hideBar" class="tab"></button>
+      <button id="ahh" aria-pressed="false">Say ahh</button>
+      <button id="labels" aria-pressed="false">Show keys</button>
+      <p id="say" role="status">Poke his face. Everything on it makes a sound.</p>
+    </div>
+  </section>
+
+  <div id="mist" aria-hidden="true"></div>
+
+  <aside id="panel">
+    <section class="box" id="loops">
+      <header><h1>Loops</h1><button id="demo">Play a demo</button><button id="wav" hidden>Save WAV</button></header>
+      <div class="row transport">
+        <button id="play" aria-pressed="false">Play</button>
+        <button id="rec" aria-pressed="false">Record</button>
+        <button id="undo" disabled>Undo</button>
+      </div>
+      <div class="row">
+        <label class="sl" for="bpm"><span>Tempo</span><input id="bpm" type="range" min="50" max="160" step="1"><output id="bpmOut"></output></label>
+        <button id="click" class="sm" aria-pressed="false" title="Metronome">Click</button>
+        <button id="snap" class="sm" aria-pressed="false" title="Pull notes onto the nearest sixteenth">Tidy</button>
+      </div>
+      <div id="tracks"></div>
+      <div class="row">
+        <label class="sl" for="vol"><span id="volName">Track 1</span><input id="vol" type="range" min="0" max="1.4" step="0.01"><output id="volOut"></output></label>
+        <button id="clear" class="sm">Clear</button>
+      </div>
+    </section>
+
+    <section class="box" id="weather">
+      <header><h2>Weather</h2></header>
+      <label class="sl" for="fx-echo"><span>Echo</span><input id="fx-echo" data-fx="echo" type="range" min="0" max="1" step="0.01"><output></output></label>
+      <label class="sl" for="fx-cloud"><span>Cloud</span><input id="fx-cloud" data-fx="cloud" type="range" min="0" max="1" step="0.01"><output></output></label>
+      <label class="sl" for="fx-warp"><span>Warp</span><input id="fx-warp" data-fx="warp" type="range" min="0" max="1" step="0.01"><output></output></label>
+      <label class="sl" for="fx-fog"><span>Fog</span><input id="fx-fog" data-fx="fog" type="range" min="0" max="1" step="0.01"><output></output></label>
+    </section>
+
+    <section class="box" id="rough">
+      <header><h2>Rough handling</h2></header>
+      <label class="sl" for="fx-crumple"><span>Crumple</span><input id="fx-crumple" data-fx="crumple" type="range" min="0" max="1" step="0.01"><output></output></label>
+      <div class="row opts"><span>Stutter</span><div class="seg" id="stut"><button data-v="0" title="Hold to repeat a beat">1/4</button><button data-v="1" title="Hold to repeat half a beat">1/8</button><button data-v="2" title="Hold to repeat a quarter beat">1/16</button></div></div>
+      <div class="row opts"><span>Speed</span><div class="seg" id="speed"><button data-v="0.5">Half</button><button data-v="1">Normal</button><button data-v="2">Double</button></div></div>
+      <div class="row opts"><span>Tape</span><div class="seg" id="tape"><button data-v="0">Forward</button><button data-v="1">Backward</button></div></div>
+    </section>
+  </aside>
+</main>
+<script src="audio.js"></script>
+<script src="looper.js"></script>
+<script src="face.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
